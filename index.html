@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard: Weer, Quotes & Crypto</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <div class="card">
+            <div id="location" class="location">Laden...</div>
+            <div id="weather-icon" style="font-size: 4rem; margin: 10px 0;">🌤</div>
+            <div id="temp" class="weather-temp">--°</div>
+            <div id="weather-desc" class="weather-desc">Even geduld</div>
+        </div>
+
+        <div class="card quote-card">
+            <div id="quote-text" class="quote-text">"Laden van nieuwe quote..."</div>
+            <div id="quote-author" class="quote-author"></div>
+            <button class="new-quote-btn" onclick="fetchNewQuote()">Nieuwe Quote</button>
+        </div>
+
+        <div class="card btc-card">
+            <div class="btc-inner-wrapper">
+                <h2 class="btc-title">Bitcoin (BTC/EUR)</h2>
+                <div id="status-message">⚠️ ALERT: KOERS ONDER € 50.000!</div>
+                <div class="price-display">€ <span id="btc-price">Laden...</span></div>
+                
+                <div class="controls">
+                    <button class="btc-btn" onclick="updateData('1h', this)">1 Uur</button>
+                    <button class="btc-btn" onclick="updateData('1d', this)">1 Dag</button>
+                    <button class="btc-btn" onclick="updateData('1w', this)">1 Week</button>
+                    <button class="btc-btn" onclick="updateData('1M', this)">1 Maand</button>
+                    <button class="btc-btn" onclick="updateData('all', this)" id="btn-all">Altijd</button>
+                </div>
+
+                <div style="position: relative; height: 160px; width: 100%;">
+                    <canvas id="btcChart"></canvas>
+                </div>
+                <div id="log">Bron: Binance • Klik voor geluid</div>
+            </div>
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

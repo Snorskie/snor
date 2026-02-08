@@ -1,0 +1,159 @@
+
+        /* --- 1. ALGEMENE DASHBOARD STIJL (Licht & Modern) --- */
+        :root {
+            --bg-color: #f0f2f5;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Grid Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1400px; /* Iets breder voor de grafiek */
+        }
+
+        @media (min-width: 1100px) {
+            .dashboard-container {
+                grid-template-columns: 300px 1fr 450px; /* Weer smal, Quote flexibel, BTC breed */
+                align-items: stretch;
+            }
+        }
+
+        /* Basis Card Stijl */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s;
+            position: relative;
+            min-height: 300px;
+        }
+
+        /* --- 2. WEER CARD STIJL --- */
+        .weather-temp { font-size: 3.5rem; font-weight: 600; margin: 10px 0; color: #333; }
+        .weather-desc { color: var(--text-muted); text-transform: capitalize; font-size: 1.1rem; }
+        .location { font-size: 0.9rem; font-weight: 700; color: #3b82f6; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+
+        /* --- 3. QUOTE CARD STIJL --- */
+        .card.quote-card {
+            border: 1px solid #e5e7eb;
+            background: linear-gradient(to bottom right, #ffffff, #f9fafb);
+            justify-content: space-between;
+        }
+        
+        .quote-text {
+            font-size: 1.4rem;
+            line-height: 1.5;
+            font-style: italic;
+            color: #111;
+            margin: auto 0;
+            padding: 0 20px;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .new-quote-btn {
+            background-color: #1f2937;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .new-quote-btn:hover { background-color: #000; }
+
+        /* --- 4. BTC TRACKER SPECIFIEKE STIJL (Jouw code geïntegreerd) --- */
+        .card.btc-card {
+            background: #1a1a1a; /* Donkere achtergrond voor jouw chart */
+            color: white;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+
+        /* Interne container voor BTC elementen */
+        .btc-inner-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .btc-title { font-family: 'Segoe UI', sans-serif; font-size: 1.2rem; margin-bottom: 10px; color: #ccc; }
+        
+        .price-display { 
+            font-family: 'Segoe UI', sans-serif; 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            margin: 5px 0 15px 0; 
+            color: #f7931a; 
+        }
+
+        .controls { 
+            display: flex; 
+            justify-content: center; 
+            gap: 5px; 
+            flex-wrap: wrap; 
+            margin-bottom: 15px; 
+        }
+
+        .btc-btn { 
+            background: #333; 
+            color: white; 
+            border: 1px solid #444; 
+            padding: 5px 10px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-size: 0.8rem; 
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        .btc-btn.active { 
+            background: #f7931a; 
+            border-color: #f7931a; 
+            color: black; 
+            font-weight: bold; 
+        }
+
+        #status-message { 
+            font-size: 0.8rem; 
+            font-weight: bold; 
+            padding: 8px; 
+            border-radius: 4px; 
+            margin-bottom: 10px; 
+            background-color: #ff4d4d; 
+            display: none; 
+            color: white;
+        }
+        
+        #log { color: #666; font-size: 0.7rem; margin-top: 10px; font-family: sans-serif; }
